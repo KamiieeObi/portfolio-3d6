@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+
+<style>
+/* ===============================
+   COLOR SYSTEM — SOFT GREEN & PURPLE
+================================ */
+:root {
+  --primary: #5b5cf6;      /* soft indigo */
+  --secondary: #3fbf9a;    /* muted green */
+
+  --bg-start: #e2e9dd;     
+  --bg-mid: #e2e9dd;       
+  --bg-end: #e2e9dd;       
+
+  --card-bg: #73ca10;
+
+  --text-main: #1e293b;    /* slate 800 */
+  --text-muted: #475569;  /* slate 600 */
+  --text-heading: #0f172a;
+
+  --btn: linear-gradient(135deg, #5b5cf6, #3fbf9a);
+}
+
+/* ===============================
+   GLOBAL RESET
+================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ===============================
+   BODY BACKGROUND — SOFT GRADIENT
+================================ */
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    var(--bg-start),
+    var(--bg-mid) 50%,
+    var(--bg-end)
+  );
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+/* ===============================
+   LINKS
+================================ */
+a {
+  text-decoration: none;
+  color: var(--primary);
+}
+
+a:hover {
+  color: var(--secondary);
+}
+
+
+/* ===============================
+   HERO / ABOUT ME
+================================ */
+.hero {
+  max-width: 1100px;
+  margin: auto;
+  padding: 4rem 2rem;
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: initial;
+  border: 4px solid #ec9c06; 
+  background-color: #ffff;
+}
+
+.hero-text h1 {
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: #07057c;
+  margin-bottom: 0.5rem;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.hero-text p {
+  max-width: 520px;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.highlight {
+  color:#07057c;
+  font-weight: 600;
+}
+
+/* ===============================
+   SECTIONS
+================================ */
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 3rem 2rem;
+}
+
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  border-left: 4px solid var(--primary);
+  padding-left: 1rem;
+  color: var(--text-heading);
+}
+/* ===============================
+   PROJECTS — LIGHT & MODERN
+================================ */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* Card */
+.card {
+  background:rgb(1, 1, 56);
+  border-radius: 10px;
+  padding: 1.4rem;
+  border: 1px solid #e5e7eb; /* soft gray */
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* subtle lift (NOT 3D) */
+.card:hover {
+  border-color: #0d38e2;
+  transform: translateY(-2px);
+}
+
+/* Image */
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: initial;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  background: #d3cbce;
+}
+
+/* Title */
+.card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: rgb(230, 235, 232); /* slate-900 */
+}
+
+/* Text */
+.card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(235, 228, 228, 0.993)
+}
+
+/* ===============================
+   DETAILS BUTTON (FLAT)
+================================ */
+details {
+  margin-top: 0.8rem;
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.45rem 1.2rem;
+  background-color: #df8807;
+  color: #e6ebe1;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+details p {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+  background: #020617;
+  border-top: 1px solid #1e293b;
+  padding: 2rem 1.5rem;
+  margin-top: 4rem;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-content a {
+  color: var(--secondary);
+  margin: 0 0.6rem;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 600px) {
+  .hero {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero-text h1 {
+    font-size: 2.1rem;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+   <img src="images/profile.jpg " alt="Profile Image">
+    <div class="hero-text">
+      <h1>Kamsiyochukwu Obi</h1>
+      <p>
+        I am a <span class="highlight">Graphic designer & Creative developer </span> blending autistic creativity with technical expertise.
+      </p>
+      <p>Architectural background + Adobe Suite Expert + Web developer</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <h2>About Me</h2>
+    <p>
+        Welcome to my portfolio — a space I personally designed and developed to showcase my creative work, technical abilities, and design journey. I am a Graphic Design student with a background in Architecture, blending artistic creativity with structural thinking to produce clean, purposeful, and visually compelling work.
+        I am highly skilled in Adobe Creative Suite, including Illustrator, Photoshop, InDesign, Dreamweaver, Lightroom, and Adobe XD, with additional experience in Figma for UI/UX design. My strengths include creating brand-consistent visuals, conceptualizing designs from idea to completion, and developing polished graphics for campaigns, digital experiences, and print materials.
+        Alongside my design expertise, I have working knowledge of HTML, CSS, and introductory JavaScript, allowing me to build and understand responsive layouts, creative interfaces, and functional web structures. The website you are exploring right now was designed and partially developed by me, showcasing my ability to merge design thinking with web execution.
+        I'm a detail-oriented designer who thrives in structured, fast-paced environments. I bring strong organizational skills, creativity, and the ability to manage multiple projects while maintaining consistency across visual assets. I'm open-minded, collaborative, and always ready to learn — whether I'm developing visual concepts, refining brand elements, or contributing creative input to new design ideas.
+    </p>
+  </section>
+
+  <!-- PROJECTS -->
+  <section>
+    <h2>Projects</h2>
+
+    <div class="projects">
+
+      <div class="card">
+        <a href="https://kamiieeobi553-create.github.io/Ozi-sushi/" target="_blank">
+          <img src="https://kamiieeobi553-create.github.io/Ozi-sushi/ozio-assets/images/sushi-2314534_1920.jpg" alt="Project Preview">
+        </a>
+        <h3>Ozio Authentic Sushi</h3>
+        <details>
+          <summary>View Details</summary>
+          <p>
+            A wide restaurant homepage layout centered on Japanese cuisine. The top shows a bold brand name,"OZIO AUTHENTIC SUSHI",with a navigationrow offering menu,specials,locations and contact.
+            The hero area is a full-width banner featuring close-up sushi visuals with heavy garnish, paired with a heading promoting Japanese fusion cuisine and a sub-heading describing authentic traditional dishes.
+            A call-out button invites visitors to view seasonal specialities. Beneath the banner sits a three-column  section. Each column displays a food category with a large image above its label. 
+            The left block shows a bowl of seasonal soup,the center displays sushi pieces being picked up with chopsticks, and the right features a bowl of udon noodles. the layout uses strong imagery, bold typography, and clean spacing to highlight featured dishes.
+          </p>
+        </details>
+      </div>
+
+      <div class="card">
+        <a href="https://kamiieeobi553-create.github.io/ontario-turtles/" target="_blank">
+          <img src="https://i0.wp.com/frametoframe.ca/wp-content/uploads/2013/05/two-red-eared-slider-turtles-milliken-park-toronto-ontario-canada.jpg?w=1200&ssl=1 " alt="Project Preview">
+        </a>
+        <h3>Ontario's Lakes Turtles</h3>
+        <details>
+          <summary>View Details</summary>
+          <p>
+            I created a fully responsive educational website dedicated to raising awareness about Ontario's endangered turtle species. This project started as a personal passion for wildlife protection and environmental design.
+            The website was designed and developed entirely by me using HTML5,CSS3, semantic structuring, accessibility best practices, UX layout principles, and responsive design techniques, all coded from scratch.
+            The site included multiple thematic pages such as endangared species profiles, conservation solutions, research highlights, scientific data dashboards, lake/park ecosystem information, and a communication page with a functional contact form.
+          </p>
+        </details>
+      </div>
+
+      <div class="card">
+        <a href="https://kamiieeobi553-create.github.io/pacman/" target="_blank">
+          <img src="https://fabrikbrands.com/wp-content/uploads/Pac-Man-Logo-1a.png " alt="Project Preview">
+        </a>
+        <h3>Pacman</h3>
+        <details>
+          <summary>View Details</summary>
+          <p>
+            This project is a self-directed build where I created a PAC-MAN inspired retro web interface using hand-coded HTML and CSS. The goal was to challenge myself to design a fully themed, multi-section website while maintaining strict visual
+            fidelity to early arcade UI systems. No external libraries, page builders, or frameworks were used, everything is built from scratch.
+            I implemented information architecture with logical sections(Header/Navigation, Landing Screen, High Scores Module, Gameplay Instructions, Character Index, Footer), rereated the arcade aesthetic through custom pixel-based typography, controlled color indexing, strict box-model usage, and CSS positioning.
+            I curated and prepared each asset manually including cleaned and resizing PNG sprites (Blinky, Pinky, Inky, Clyde), isolated Pac-Man movement frames, and applied responsive constraints.
+            The final outcome demonstrates my ability to build structured pages using pure HTML/CSS,translate thematic design into functional UI components, work with custom assets and pixel-art rendering, and combine visual design principles with clean, modular code thinking.
+          </p>
+        </details>
+      </div>
+
+      <div class="card">
+        <a href="https://www.canva.com/your-project-link" target="_blank">
+          <img src="https://mma.prnewswire.com/media/1600390/1200px_Hipcamp_Wordmark_Logo.jpg?p=facebook" alt="Project Preview">
+        </a>
+        <h3>Animated logo Design</h3>
+        <details>
+          <summary>View Details</summary>
+          <p>
+            A dynamic logo animation project showcasing motion design skills and brand identity development. This project demonstrates the ability to bring static brand elements to life
+            through smooth transitions, timing and visual effects, creating an engaging and memorable brand experience.   
+          </p>
+        </details>
+      </div>
+
+      <div class="card">
+          <img src="images/solar eliptica.jpeg" alt="Project Preview">
+        <h3>Solar Eliptica Branding System</h3>
+        <details>
+          <summary>View Details</summary>
+          <p>
+            A turntable setup sits on a deep red background alongside a full set of branded music-release assets. The layout includes black and white vinyl records, a CD, album covers, and pronted inserts.
+            Each item carries the same visual identity-bold red,orange and black tones with abstract silhouette artwork and the title "SOLAR ECLIPTICA". The arrangement highlights consistency in branding, packaging design, and layout execution, showing the designer's ability
+            to create a unified visual system across multiple physical and digital formats. This project  demonstrates comprehensive brand application across vinyl, CD covers, and promotional layouts to simulate a real album launch.
+          </p>
+        </details>
+      </div>
+
+      <div class="card">
+          <img src="images/peace.jpeg" alt="Project Preview">
+        <h3>War & Peace Book Cover</h3>
+        <details>
+          <summary>View Details</summary>
+          <p>
+            The design serves as a visually intense and thematic cover foe Leo Tolstoy's War & Peace, utilizing strong symbolism and a dramatic color scheme to convey the epic scope of the novel. The use of deep maroons, rich reds, and dark brown sets an immediate
+            mood of historical conflict, passion, and gravity. The golden shield and crossed swords are the clear focal point, directly representing the "War" component and the military aristocracy.
+            The fiery phoenix symbolizes destruction and the potential for rebirth and change. The stark contrast between the white dove (Peace/Hope) and the subtle tank(Modern Warfare/Conflict) visually
+            encapsulates the dual nature of the title . This project emphasizes sysmbolic visual language, integrating multiple well-known symbols to represent complex themes instantly, using historical palettes to establish a serious, classical tone,
+            and creating visual depth through layered design where texture, symbols, and light effects give the flat cover depth and drama.
+          </p>
+        </details>
+      </div>
+
+      <div class="card">
+          <img src="images/peace.board.jpeg" alt="Project Preview">
+      
+        <h3>War & Peace Mood Board</h3>
+        <details>
+          <summary>View Details</summary>
+          <p>
+            A digital mood board with a black background,visually mapping the themes of the book War & Peace through various images, textures and typography.
+            Key visual themes include Peace/Aristocracy represented by historical images of 19th century noble figure, and War/Conflict shown through Napoleonic-era calvary, battlefield scenes,
+            and gritty photos of soldiers. The board features powerful symbolism including a burning Phoenix rising from the bottom right (symbolizing renewal and transformation), a ripped Eagle
+            head (representing empire and military strength), military medals and Soviet-era war memorial statues. The duality is emphasized through contrasting typography:"War" appears
+            dark and fragmented while "&Peace" is rendered in gold/yellow against a dark, ruined landscape. This mood board demostrates visual research and conceptualization
+            skills, showing how imagery, color palettes, textures, and symbolic elements inform design decisions for thematic projects.
+          </p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <a href="kamsiyochukwuobi@gmail.com">Email</a>
+      <a href="https://github.com/yourusername">GitHub</a>
+      <a href="https://linkedin.com/in/yourusername">LinkedIn</a>
+    </div>
+  </footer>
+
+</body>
+</html>
